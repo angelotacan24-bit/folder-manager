@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+int main() {
+    
+    char employee[50];
+    float mon_Tsa = 0.0, bonus = 0.0, toT_salary = 0.0;
+    int yrOs = 0, per_Fra = 0;
+    
+    printf("Enter employee name: ");
+    scanf("%s", employee);
+
+    printf("Enter monthly salary: ");
+    scanf("%f", &mon_Tsa);
+
+    printf("Enter years of service: ");
+    scanf("%d", &yrOs);
+
+    printf("Performance Rating: ");
+    scanf("%d", &per_Fra);
+
+    if (yrOs >= 5) {
+        // Fixed: changed perF_ra to per_Fra
+        if (per_Fra >= 90 && per_Fra <= 100) {
+            bonus = mon_Tsa * 0.20;
+        } else if (per_Fra >= 80 && per_Fra <= 89) {
+            bonus = mon_Tsa * 0.15;
+        } else if (per_Fra >= 75 && per_Fra <= 79) {
+            // Fixed: changed monTsa to mon_Tsa
+            bonus = mon_Tsa * 0.10;
+        } else {
+            bonus = 0.0;
+        }
+    } else {
+        bonus = 0.0;
+    }
+
+    toT_salary = mon_Tsa + bonus;
+
+    printf("\n--- Employee Bonus Summary ---\n");
+    printf("Employee Name: %s\n", employee);
+    printf("Bonus Amount: %.2f\n", bonus);
+    printf("Total Salary: %.2f\n", toT_salary);
+
+    return 0;
+}

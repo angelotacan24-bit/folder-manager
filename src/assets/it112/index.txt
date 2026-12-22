@@ -1,0 +1,28 @@
+IT 112 - C Programming Activities
+==================================
+
+Twenty compiled and tested C programs, one file each.
+
+ 1. activity01_electric_bill.c
+ 2. activity02_weekly_savings.c
+ 3. activity03_simple_interest.c
+ 4. activity04_student_information.c
+ 5. activity05_student_final_grade.c
+ 6. activity06_workshop_registration.c
+ 7. activity07_positive_negative_zero.c
+ 8. activity08_grade_pass_fail.c
+ 9. activity09_grade_pass_fail_copy.c
+10. activity10_grade_remarks.c
+11. activity11_calculator_if_else.c
+12. activity12_calculator_switch.c
+13. activity13_loop_evens_while.c
+14. activity14_loop_evens_do_while.c
+15. activity15_loop_countdown_for.c
+16. activity16_loop_countdown_do_while.c
+17. activity17_loop_hello_world.c
+18. activity18_employee_bonus.c
+19. activity19_employee_bonus_copy.c
+20. activity20_water_bill.c
+
+Build any single program with:
+    gcc -std=c99 -Wall -o program activityNN_name.c

@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+int main() {
+    int ctr = 2;
+    do {
+        if (ctr % 2 == 0) {
+            printf("%d\n", ctr);
+        }
+        ctr++;
+    } while (ctr <= 10);
+
+    return 0;
+}

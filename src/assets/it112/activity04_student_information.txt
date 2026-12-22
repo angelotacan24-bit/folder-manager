@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int main()
+{
+    char name[50], section[5];
+    int age;
+    float grade, g1, g2, g3, g4, finalGrade;
+
+    printf("Student Name: ");
+    scanf(" %[^\n]", name);
+
+    printf("Age: ");
+    scanf("%d", &age);
+
+    printf("Grade: ");
+    scanf("%f", &grade);
+
+    printf("Section (letter only): ");
+    scanf("%4s", section);
+
+    printf("1st Grading: ");
+    scanf("%f", &g1);
+
+    printf("2nd Grading: ");
+    scanf("%f", &g2);
+
+    printf("3rd Grading: ");
+    scanf("%f", &g3);
+
+    printf("4th Grading: ");
+    scanf("%f", &g4);
+
+    finalGrade = (g1 + g2 + g3 + g4) / 4;
+
+    printf("\n--- STUDENT INFORMATION ---\n");
+    printf("Name: %s\n", name);
+    printf("Age: %d\n", age);
+    printf("Grade: %.0f\n", grade);
+    printf("Section: %s\n", section);
+    printf("Final Grade: %.2f\n", finalGrade);
+
+    return 0;
+}

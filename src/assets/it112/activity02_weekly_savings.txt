@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+int main()
+{
+    float weeklyallowance = 0, weeklysaving = 0, weeklyexp = 0;
+    float noofweek = 0, totsaving = 0;
+
+    printf("Weekly Allowance: ");
+    scanf("%f", &weeklyallowance);
+
+    printf("Weekly Expenses: ");
+    scanf("%f", &weeklyexp);
+
+    printf("No of Weeks: ");
+    scanf("%f", &noofweek);
+
+    weeklysaving = weeklyallowance - weeklyexp;
+    totsaving = weeklysaving * noofweek;
+
+    printf("Weekly Saving: %.2f\n\n", weeklysaving);
+    printf("Total Saving: %.2f", totsaving);
+
+    return 0;
+}
+

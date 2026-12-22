@@ -1,0 +1,48 @@
+#include <stdio.h>
+
+int main() {
+    char name[50], major[30];
+    int year;
+    float quiz, minor, age, final;
+
+    printf("Student Name: ");
+    scanf(" %[^\n]", name);
+
+    printf("Birth Year: ");
+    scanf("%d", &year);
+    
+    printf("Age: ");
+    scanf("%f", &age);
+    
+    printf("Major: ");
+    scanf(" %[^\n]", major);
+
+    printf("Quiz Score: ");
+    scanf("%f", &quiz);
+
+    printf("Minor Exam: ");
+    scanf("%f", &minor);
+
+    final = (quiz * 0.4) + (minor * 0.6);
+
+    printf("\n========================\n");
+    printf("      Final Grade     \n");
+    printf("========================\n");
+    printf("Name: %s\n", name);
+    printf("Birth Year: %d\n", year);
+    printf("Age: %.0f\n", age);
+    printf("Major: %s\n", major);
+    printf("Quiz: %.2f\n", quiz);
+    printf("Minor Exam: %.2f\n", minor);
+    printf("Final Grade: %.2f\n", final);
+
+    if (final >= 75)
+        printf("Status: PASSED\n");
+    else
+        printf("Status: FAILED\n");
+
+    printf("========================\n");
+
+    return 0;
+}
+

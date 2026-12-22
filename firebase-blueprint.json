@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "StoredFile": {
+      "title": "StoredFile",
+      "description": "User file or editable course file persisted in a user's cloud Folder Manager vault.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileId": {
+          "type": "string",
+          "description": "Stable string identifier matching the Firestore document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "numericId": {
+          "type": "number",
+          "description": "Local numeric file ID used in the Folder Manager client."
+        },
+        "file_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "file_type": {
+          "type": "string",
+          "enum": ["code", "web", "pdf", "docx", "image", "png", "file"],
+          "maxLength": 16
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "file_size": {
+          "type": "number"
+        },
+        "mime_type": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "source_device": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 650000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "fileId",
+        "numericId",
+        "file_name",
+        "file_type",
+        "language",
+        "subject",
+        "file_size",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FolderEntry": {
+      "title": "FolderEntry",
+      "description": "Custom folder created inside the user's cloud Folder Manager vault.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "folderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "folderId", "name", "createdAt", "updatedAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Cloud backup metadata record summarizing a saved snapshot.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "backupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "fileCount": {
+          "type": "number"
+        },
+        "folderCount": {
+          "type": "number"
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "driveFileId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "backupId", "label", "fileCount", "folderCount", "sizeBytes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/StoredFile" },
+      "description": "User-owned cloud files synced with Folder Manager."
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/FolderEntry" },
+      "description": "User-owned custom folders synced with Folder Manager."
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupRecord" },
+      "description": "Metadata records of cloud and Drive backups created by the user."
+    }
+  }
+}

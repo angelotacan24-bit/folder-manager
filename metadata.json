@@ -1,0 +1,6 @@
+{
+  "name": "Folder Manager",
+  "description": "Minimalist offline-first folder and code manager for IT111 and IT112 with automatic shutdown-safe backups, Google Drive import/export, and local device storage sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

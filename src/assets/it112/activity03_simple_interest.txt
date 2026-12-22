@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+int main()
+{
+    float principal=0,rate=0,year=0;
+    float Siminterest=0,totAmount=0;
+    
+     printf("Principal Amount:");
+     scanf("%f",&principal);
+    
+     printf("Annual Interest:");
+     scanf("%f",&rate);
+    
+     printf("Number of Year:");
+     scanf("%f",&year);
+    
+    Siminterest=principal*rate/100*year;
+    totAmount=Siminterest+principal;
+    printf("Simple Interest %.2f\n\n",Siminterest);
+    printf("Total Amount %.2f\n\n",totAmount);
+    
+
+    return 0;
+}

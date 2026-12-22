@@ -1,0 +1,53 @@
+#include <stdio.h>
+
+int main()
+{
+    char student[100];
+    char courseProgram[100];
+    char section[20];
+
+    int yearLvl;
+    int noSes;
+
+    float feePerSes, amountPaid, totalRegisFee, change;
+
+    printf("=== TECHNOLOGY SKILL WORKSHOP ===\n\n");
+
+    printf("Enter Student Name: ");
+    scanf(" %[^\n]", student);
+
+    printf("Enter Course/Program: ");
+    scanf(" %[^\n]", courseProgram);
+
+    printf("Enter Year Level: ");
+    scanf("%d", &yearLvl);
+
+    printf("Enter Section: ");
+    scanf("%s", section);
+
+    printf("Enter Number of Sessions: ");
+    scanf("%d", &noSes);
+
+    printf("Enter Registration Fee Per Session: ");
+    scanf("%f", &feePerSes);
+
+    printf("Enter Amount Paid: ");
+    scanf("%f", &amountPaid);
+
+    totalRegisFee = noSes * feePerSes;
+    change = amountPaid - totalRegisFee;
+
+    printf("\n==== REGISTRATION SUMMARY ====\n");
+
+    printf("Student Name: %s\n", student);
+    printf("Course/Program: %s\n", courseProgram);
+    printf("Year Level: %d\n", yearLvl);
+    printf("Section: %s\n", section);
+    printf("Number of Sessions: %d\n", noSes);
+    printf("Fee Per Session: PHP %.2f\n", feePerSes);
+    printf("Total Registration Fee: PHP %.2f\n", totalRegisFee);
+    printf("Amount Paid: PHP %.2f\n", amountPaid);
+    printf("Change: PHP %.2f\n", change);
+
+    return 0;
+}

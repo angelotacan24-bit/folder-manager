@@ -1,0 +1,11 @@
+#include <stdio.h>
+
+int main()
+{
+   int ctr = 2;
+       while(ctr<10){
+        printf("%d\n", ctr);
+            ctr+=2;
+       }
+    return 0;
+}

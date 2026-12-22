@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int main()
+{
+    
+    float num1=0, num2=0, a=0;
+    int op=0;
+    printf("ENTER 2 INTEGERS");
+    scanf("%f",&num1);scanf("%f",&num2);
+    printf("\n1-ADDITION\n2-SUBTRACTION\n3-MULTIPLICATION\n4-DIVISION\n");
+    scanf("%d", &op);
+    switch(op)
+    {
+        case 1:
+          a=num1+num2;
+          break;
+        case 2:
+          a=num1-num2;
+          break;
+        case 3:
+          a=num1*num2;
+          break;
+        case 4:
+          a=num1/num2;
+          break;
+          default:
+            printf("INVALID!");
+    }
+    printf("\nANSWER: %.2F", a);
+    return 0;
+}

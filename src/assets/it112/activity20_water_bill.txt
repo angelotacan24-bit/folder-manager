@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int main() {
+    float consumption, rate = 0.0, basic_bill, env_fee, total_amount;
+
+    printf("Enter monthly consumption (cubic meters): ");
+    if (scanf("%f", &consumption) != 1) {
+        printf("Invalid input!\n");
+        return 1;
+    }
+
+    if (consumption < 0) {
+        printf("Invalid consumption! Consumption cannot be negative.\n");
+    } else {
+        if (consumption <= 10) {
+            rate = 20.00;
+        } else if (consumption <= 20) {
+            rate = 25.00;
+        } else if (consumption <= 30) {
+            rate = 30.00;
+        } else {
+            rate = 40.00;
+        }
+
+        basic_bill = consumption * rate;
+
+        if (basic_bill >= 1000) {
+            env_fee = basic_bill * 0.05;
+        } else {
+            env_fee = 0.00;
+        }
+
+        total_amount = basic_bill + env_fee;
+
+        printf("\nConsumption: %.2f cubic meters\n", consumption);
+        printf("Rate per Cubic Meter: PHP %.2f\n", rate);
+        printf("Basic Bill: PHP %.2f\n", basic_bill);
+        printf("Environmental Fee: PHP %.2f\n", env_fee);
+        printf("Total Amount: PHP %.2f\n", total_amount);
+    }
+
+    return 0;
+}

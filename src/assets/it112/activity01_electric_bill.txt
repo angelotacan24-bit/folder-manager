@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+int main()
+{
+    float prev = 0, cur = 0, costPerkw = 0;
+    float elecConsumed = 0, totBill = 0;
+
+    printf("Previous Meter: ");
+    scanf("%f", &prev);
+
+    printf("Current Meter: ");
+    scanf("%f", &cur);
+
+    printf("Cost Per Kilowatt-hour: ");
+    scanf("%f", &costPerkw);
+
+    elecConsumed = cur - prev;
+    totBill = elecConsumed * costPerkw;
+
+    printf("Consumption: %.2f\n\n", elecConsumed);
+    printf("Total Bill: %.2f", totBill);
+
+    return 0;
+}
+

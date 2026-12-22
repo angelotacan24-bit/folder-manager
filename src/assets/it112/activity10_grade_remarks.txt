@@ -1,0 +1,23 @@
+#include <stdio.h>
+
+int main()
+{
+    int grade=0;
+    printf("Enter Grade:");{
+    scanf("%d",&grade);}
+    if(grade>96){
+        printf("Excellent");}
+    else if(grade>89){
+        printf("Very Good");}
+    else if(grade>83){
+        printf("Good");}
+    else if(grade>74){
+        printf("Fair");}
+    else if(grade>64){
+        printf("Poor");}
+    else    
+   { 
+       printf("INVALID ANSWER");
+   }
+    return 0;
+}

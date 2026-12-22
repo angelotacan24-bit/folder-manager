@@ -1,0 +1,12 @@
+#include <stdio.h>
+
+int main()
+{
+    int grade=0;
+    printf("Enter your Grade:");
+    scanf("%d",&grade);
+    if (grade>=75){
+        printf("Passed");}
+
+    return 0;
+}

@@ -1,0 +1,9 @@
+#include <stdio.h>
+
+int main() {
+    for (int ctr = 10; ctr > 0; ctr--) {
+        printf("%d\n", ctr);
+    }
+
+    return 0;
+}
